@@ -5,7 +5,6 @@
   var helloLine = document.getElementById("helloLine");
   var countdownCard = document.getElementById("countdownCard");
   var countdownLabel = document.getElementById("countdownLabel");
-  var countdownNote = document.getElementById("countdownNote");
   var cdHours = document.getElementById("cdHours");
   var cdMinutes = document.getElementById("cdMinutes");
   var cdSeconds = document.getElementById("cdSeconds");
@@ -142,7 +141,6 @@
 
   if (remainingMs() <= 0) {
     countdownLabel.textContent = "Das neue Jahr hat begonnen";
-    countdownNote.textContent = "Willkommen 2027, schön dass du da bist.";
     showCelebration(false);
   }
 
