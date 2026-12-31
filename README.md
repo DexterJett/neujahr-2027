@@ -1,6 +1,6 @@
 # Neujahr 2027
 
-Interaktive Neujahrsgruss-Seite von Michael: «Es guets Neus! / Alles Gute im neuen Jahr 2027».
+Interaktive Neujahrsgruss-Seite von Michael: «Es guets Neus! / Alles Gute im neuen Jahr 2027». Die Texte sprechen eine einzelne Person mit du an. Mit `?name=Anna` erscheint zusätzlich «Hallo Anna!».
 
 Die Seite ist eine statische Website aus HTML, CSS und JavaScript. Es gibt kein Backend, keine Tracker und keine gespeicherten Wünsche.
 
