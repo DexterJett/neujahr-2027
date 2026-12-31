@@ -1,0 +1,37 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Dateien und Syntax pruefen
+        run: |
+          test -f index.html
+          test -f css/style.css
+          test -f js/app.js
+          test -f js/sky.js
+          test -f js/audio.js
+          test -f og.jpg
+          node --check js/app.js
+          node --check js/sky.js
+          node --check js/audio.js
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          assert "Es guets Neus!" in html
+          assert "ß" not in html
+          for path in Path(".").rglob("*"):
+              if path.suffix.lower() in {".html", ".css", ".js", ".md", ".svg"}:
+                  text = path.read_text(encoding="utf-8")
+                  if "ß" in text:
+                      raise SystemExit(f"Unerwuenschtes ß in {path}")
+          print("OK")
+          PY
