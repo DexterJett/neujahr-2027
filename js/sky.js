@@ -11,6 +11,7 @@
   var stars = [];
   var rockets = [];
   var sparks = [];
+  var hearts = [];
   var glows = [];
   var running = true;
   var last = 0;
@@ -18,6 +19,12 @@
   var celebrating = false;
   var sprites = {};
   var maxSparks = reduced ? 80 : mobile ? 520 : 1100;
+  var maxHearts = reduced ? 10 : mobile ? 42 : 80;
+  var heartColors = [
+    [232, 72, 96],
+    [255, 138, 168],
+    [244, 214, 138]
+  ];
   var palette = [
     [244, 214, 138],
     [255, 236, 190],
@@ -59,6 +66,7 @@
   function resize() {
     mobile = Math.min(global.innerWidth, global.innerHeight) < 720;
     maxSparks = reduced ? 80 : mobile ? 520 : 1100;
+    maxHearts = reduced ? 10 : mobile ? 42 : 80;
     dpr = Math.min(global.devicePixelRatio || 1, mobile ? 1.6 : 2);
     w = global.innerWidth;
     h = global.innerHeight;
@@ -109,7 +117,8 @@
   }
 
   function spawnRocket(tx, ty, fromFinale) {
-    if (rockets.length > (mobile ? 10 : 18)) return;
+    var rocketCap = fromFinale ? (mobile ? 18 : 28) : (mobile ? 10 : 18);
+    if (rockets.length > rocketCap) return;
     var x = tx == null ? rand(w * 0.12, w * 0.88) : tx;
     var y = ty == null ? rand(h * 0.16, h * 0.42) : ty;
     var startX = x + rand(-40, 40);
@@ -128,8 +137,8 @@
   }
 
   function explode(x, y, color, big) {
-    var count = reduced ? 18 : big ? (mobile ? 86 : 130) : mobile ? 54 : 88;
-    var speed = big ? rand(3.8, 5.8) : rand(2.8, 4.6);
+    var count = reduced ? 18 : big ? (mobile ? 110 : 170) : mobile ? 54 : 88;
+    var speed = big ? rand(4.6, 7.2) : rand(2.8, 4.6);
     var i;
     for (i = 0; i < count; i++) {
       if (sparks.length >= maxSparks) break;
@@ -144,7 +153,7 @@
         life: 1,
         decay: rand(0.008, 0.018),
         color: col,
-        size: rand(big ? 2.6 : 2.0, big ? 4.2 : 3.4),
+        size: rand(big ? 3.2 : 2.0, big ? 5.4 : 3.4),
         trail: !reduced,
         gravity: rand(0.018, 0.034),
         twinkle: Math.random() < 0.35
@@ -168,19 +177,90 @@
         });
       }
     }
-    glows.push({ x: x, y: y, life: 1, color: color, size: big ? 120 : 78 });
-    if (global.NYAudio) global.NYAudio.explode(big ? 1.25 : 1);
+    glows.push({ x: x, y: y, life: 1, color: color, size: big ? 160 : 78 });
+    if (big) spawnHearts(x, y);
+    if (global.NYAudio) global.NYAudio.explode(big ? 1.45 : 1);
+  }
+
+  function heartPoint(t, scale) {
+    var s = Math.sin(t);
+    return {
+      x: 16 * s * s * s * scale,
+      y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale
+    };
+  }
+
+  function spawnHearts(x, y) {
+    var bursts = reduced ? 1 : 2;
+    var points = reduced ? 8 : mobile ? 14 : 22;
+    var b;
+    var i;
+    for (b = 0; b < bursts; b++) {
+      var scale = rand(0.55, 1.15) * (b + 1);
+      var color = pick(heartColors);
+      for (i = 0; i < points; i++) {
+        if (hearts.length >= maxHearts) return;
+        var t = (Math.PI * 2 * i) / points;
+        var p = heartPoint(t, scale);
+        hearts.push({
+          x: x,
+          y: y,
+          vx: p.x * 0.085,
+          vy: p.y * 0.085,
+          life: 1,
+          decay: rand(0.01, 0.018),
+          color: color,
+          size: rand(7, 12),
+          rot: rand(-0.4, 0.4)
+        });
+      }
+    }
+    var extras = reduced ? 2 : mobile ? 6 : 10;
+    for (i = 0; i < extras; i++) {
+      if (hearts.length >= maxHearts) return;
+      hearts.push({
+        x: x,
+        y: y,
+        vx: rand(-2.4, 2.4),
+        vy: rand(-3.2, -0.4),
+        life: 1,
+        decay: rand(0.012, 0.02),
+        color: pick(heartColors),
+        size: rand(10, 16),
+        rot: rand(-0.6, 0.6)
+      });
+    }
+  }
+
+  function drawHeart(px, py, size, rot, color, alpha) {
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(rot);
+    ctx.scale(size / 16, size / 16);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "rgb(" + color[0] + "," + color[1] + "," + color[2] + ")";
+    ctx.beginPath();
+    ctx.moveTo(0, 4);
+    ctx.bezierCurveTo(0, 1, -3, -2, -7, -2);
+    ctx.bezierCurveTo(-12, -2, -12, 4, -12, 4);
+    ctx.bezierCurveTo(-12, 8, -8, 12, 0, 16);
+    ctx.bezierCurveTo(8, 12, 12, 8, 12, 4);
+    ctx.bezierCurveTo(12, 4, 12, -2, 7, -2);
+    ctx.bezierCurveTo(3, -2, 0, 1, 0, 4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   function finale() {
-    var n = reduced ? 4 : mobile ? 9 : 14;
+    var n = reduced ? 5 : mobile ? 20 : 32;
     var i;
     for (i = 0; i < n; i++) {
       (function (delay) {
         global.setTimeout(function () {
-          spawnRocket(rand(w * 0.1, w * 0.9), rand(h * 0.12, h * 0.4), true);
+          spawnRocket(rand(w * 0.08, w * 0.92), rand(h * 0.1, h * 0.42), true);
         }, delay);
-      })(i * (reduced ? 180 : 110));
+      })(i * (reduced ? 150 : 48));
     }
   }
 
@@ -216,6 +296,17 @@
     for (i = glows.length - 1; i >= 0; i--) {
       glows[i].life -= 0.045 * dt * 60;
       if (glows[i].life <= 0) glows.splice(i, 1);
+    }
+
+    for (i = hearts.length - 1; i >= 0; i--) {
+      var ht = hearts[i];
+      ht.x += ht.vx * dt * 60;
+      ht.y += ht.vy * dt * 60;
+      ht.vy += 0.02 * dt * 60;
+      ht.vx *= 0.99;
+      ht.life -= ht.decay * dt * 60;
+      ht.rot += 0.01 * dt * 60;
+      if (ht.life <= 0) hearts.splice(i, 1);
     }
   }
 
@@ -269,6 +360,12 @@
       ctx.globalAlpha = alpha;
       var size = sp.size * (sp.trail ? 9 : 6);
       ctx.drawImage(spriteFor(sp.color), sp.x - size / 2, sp.y - size / 2, size, size);
+    }
+
+    ctx.globalCompositeOperation = "source-over";
+    for (i = 0; i < hearts.length; i++) {
+      var heart = hearts[i];
+      drawHeart(heart.x, heart.y, heart.size, heart.rot, heart.color, Math.max(0, heart.life));
     }
 
     ctx.globalAlpha = 1;
