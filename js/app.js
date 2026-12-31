@@ -142,7 +142,7 @@
 
   if (remainingMs() <= 0) {
     countdownLabel.textContent = "Das neue Jahr hat begonnen";
-    countdownNote.textContent = "Willkommen 2027.";
+    countdownNote.textContent = "Willkommen 2027, schön dass du da bist.";
     showCelebration(false);
   }
 
