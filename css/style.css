@@ -198,8 +198,7 @@ h1 {
 }
 
 .countdown-label,
-.wish-hint,
-.tap-hint {
+.wish-hint {
   margin: 0;
   text-align: center;
   color: var(--muted);
