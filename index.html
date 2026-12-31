@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Es guets Neus! Michael wünscht Gesundheit, Glück und Erfolg im neuen Jahr 2027. Mit Feuerwerk, Countdown und einem Wunsch für den Nachthimmel.">
+  <meta name="author" content="Michael">
+  <title>Es guets Neus! Alles Gute im neuen Jahr 2027</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:title" content="Es guets Neus! Alles Gute im neuen Jahr 2027">
+  <meta property="og:description" content="Ein warmer Neujahrsgruss von Michael: Feuerwerk, Countdown bis Mitternacht in Liechtenstein und ein Wunsch, der als Laterne in den Himmel steigt.">
+  <meta property="og:image" content="og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Feuerwerk über den Bergen: Es guets Neus 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Es guets Neus! Alles Gute im neuen Jahr 2027">
+  <meta name="twitter:description" content="Ein warmer Neujahrsgruss von Michael zum Jahreswechsel 2027.">
+  <meta name="twitter:image" content="og.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div id="lanterns" class="lanterns" aria-hidden="true"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <p class="brand">Neujahr 2027</p>
+    <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Klang einschalten">
+      <span class="sound-icon" aria-hidden="true">♪</span>
+      <span class="sound-label">Klang aus</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <section class="hero" aria-labelledby="greetingTitle">
+      <p class="hello" id="helloLine" hidden></p>
+      <p class="kicker">Silvester in Liechtenstein</p>
+      <h1 id="greetingTitle">
+        <span class="dialect">Es guets Neus!</span>
+        <span class="formal">Alles Gute im neuen Jahr 2027</span>
+      </h1>
+      <p class="lead" id="leadText">Ein warmer Gruss zum Jahreswechsel.</p>
+    </section>
+
+    <section class="countdown-card" id="countdownCard" aria-live="polite">
+      <p class="countdown-label" id="countdownLabel">Countdown bis Mitternacht in Liechtenstein</p>
+      <div class="countdown" id="countdown" role="timer" aria-label="Verbleibende Zeit bis Neujahr">
+        <div class="unit"><span class="num" id="cdHours">00</span><span class="lbl">Stunden</span></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><span class="num" id="cdMinutes">00</span><span class="lbl">Minuten</span></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><span class="num" id="cdSeconds">00</span><span class="lbl">Sekunden</span></div>
+      </div>
+      <p class="countdown-note" id="countdownNote">Zeit in Vaduz, bis das neue Jahr beginnt.</p>
+    </section>
+
+    <section class="reveal" id="reveal" hidden>
+      <p class="reveal-kicker">Es isch so wiit</p>
+      <p class="reveal-year" id="revealYear">2027</p>
+      <p class="reveal-line">Es guets Neus! Alles Gute im neuen Jahr.</p>
+    </section>
+
+    <article class="letter">
+      <p>Liebe Freundinnen und Freunde, liebe Familie, liebes Team</p>
+      <p>Danke für 2026: für euer Vertrauen, eure Unterstützung und all die gemeinsamen Momente. Ich wünsche euch von Herzen Gesundheit, Glück und Erfolg im neuen Jahr.</p>
+      <p class="sign">Michael</p>
+    </article>
+
+    <form class="wish" id="wishForm" autocomplete="off">
+      <label for="wishInput">Wunsch für 2027</label>
+      <div class="wish-row">
+        <input id="wishInput" name="wish" type="text" maxlength="80" placeholder="Was wünschst du dir?" enterkeyhint="send">
+        <button type="submit">In den Himmel</button>
+      </div>
+      <p class="wish-hint">Dein Wunsch steigt als Laterne auf. Er bleibt nur auf diesem Gerät und wird nirgends gespeichert.</p>
+    </form>
+
+    <div class="actions">
+      <button type="button" class="finale" id="finaleBtn">Grosses Finale</button>
+      <p class="tap-hint">Tippe oder klicke in den Himmel für ein Feuerwerk.</p>
+    </div>
+  </main>
+
+  <div class="flash" id="flash" hidden>
+    <p id="flashText">3</p>
+  </div>
+
+  <noscript>
+    <p class="noscript">Bitte JavaScript einschalten, damit Feuerwerk und Countdown laufen. Es guets Neus! Alles Gute im neuen Jahr 2027. Michael</p>
+  </noscript>
+
+  <script src="js/audio.js" defer></script>
+  <script src="js/sky.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
